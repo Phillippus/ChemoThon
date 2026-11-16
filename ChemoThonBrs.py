@@ -139,6 +139,7 @@ def main():
             "DD-AC + G-CSF": "dd-AC.json",
             "EC": "EC.json",
             "docetaxel + G-CSF": "docetaxelbreast.json",
+            "TC (docetaxel 75 + cyklofosfamid 600 mg/m², adjuvantne ×4) + G-CSF": "TCbreast.json",
             "TCHP (docetaxel + karboplatina AUC6 + Phesgo, neoadjuvantná HER2+)": "tchp_phesgo.json",
             "paclitaxel weekly": "paclitaxelweekly.json",
             "capecitabin": "capecitabine.json",
@@ -227,6 +228,7 @@ Guidelines: [ESMO](https://www.esmo.org/guidelines/esmo-clinical-practice-guidel
 - **Eribulín** — EMBRACE – Cortes et al., Lancet 2011.
 - **Paklitaxel weekly** — CALGB 9840 – Seidman et al., J Clin Oncol 2008.
 - **Docetaxel** — Štandardný taxán; NCCN Breast Cancer.
+- **TC (docetaxel + cyklofosfamid)** — BCCA BRAJDC; Cancer Care Ontario; NCCN Breast Cancer.
 - **Kapecitabín / X7/7 (metronomický)** — Kapecitabín monoterapia – NCCN; metronomický režim – inštitucionálny.
 - **Gemcitabín** — Paklitaxel/gemcitabín – Albain et al., J Clin Oncol 2008.
 - **PEG-doxorubicín (lipozomálny)** — Pegylovaný lipozomálny doxorubicín – O'Brien et al., Ann Oncol 2004.

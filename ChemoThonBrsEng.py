@@ -253,6 +253,7 @@ Guidelines: [ESMO](https://www.esmo.org/guidelines/esmo-clinical-practice-guidel
 - **Eribulín** — EMBRACE – Cortes et al., Lancet 2011.
 - **Paklitaxel weekly** — CALGB 9840 – Seidman et al., J Clin Oncol 2008.
 - **Docetaxel** — Štandardný taxán; NCCN Breast Cancer.
+- **TC (docetaxel + cyclophosphamide)** — BCCA BRAJDC; Cancer Care Ontario; NCCN Breast Cancer.
 - **Kapecitabín / X7/7 (metronomický)** — Kapecitabín monoterapia – NCCN; metronomický režim – inštitucionálny.
 - **Gemcitabín** — Paklitaxel/gemcitabín – Albain et al., J Clin Oncol 2008.
 - **PEG-doxorubicín (lipozomálny)** — Pegylovaný lipozomálny doxorubicín – O'Brien et al., Ann Oncol 2004.

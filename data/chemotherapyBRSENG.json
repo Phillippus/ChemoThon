@@ -129,6 +129,40 @@
         {
             "Chemo": [
                 {
+                    "Name": "docetaxel",
+                    "Dosage": 75,
+                    "DosageMetric": "mg/m2",
+                    "Day": "1"
+                },
+                {
+                    "Name": "cyclophosphamide",
+                    "Dosage": 600,
+                    "DosageMetric": "mg/m2",
+                    "Day": "1"
+                }
+            ],
+            "NextCycle": "21",
+            "Day1": {
+                "Premed": {
+                    "Note": "Dexamethasone 20mg iv, Diphenhydramine 50mg iv/ Bisulepine 1mg iv, Pantoprazole 40mg p.o., Granisetron 2mg p.o."
+                },
+                "Instructions": [
+                    {
+                        "Name": "docetaxel",
+                        "Instruction": "infuse in 500ml NS: first portion over 45 min, then the rest over 60 min"
+                    },
+                    {
+                        "Name": "cyclophosphamide",
+                        "Instruction": "in 250ml NS iv"
+                    }
+                ]
+            },
+            "name": "TC (docetaxel + cyclophosphamide) + G-CSF",
+            "nc": 21
+        },
+        {
+            "Chemo": [
+                {
                     "Name": "paclitaxel",
                     "Dosage": 80,
                     "DosageMetric": "mg/m2",
