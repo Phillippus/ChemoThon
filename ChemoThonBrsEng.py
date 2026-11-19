@@ -1,7 +1,6 @@
 import streamlit as st
 import json
 from sk_to_eng import sk_to_eng, show_evidence_eng
-from chemo_utils import show_enhertu_vials
 
 def load_chemotherapy_data():
     """Loads all chemotherapy data from the consolidated JSON file."""
@@ -47,8 +46,6 @@ def display_chemotherapy_details(protocol, bsa, weight):
                     dosage = drug["Dosage"]
             if drug["DosageMetric"] in ["mg/m2", "mg/kg"]:
                 st.write(f"{drug['Name']} {drug['Dosage']} {drug['DosageMetric']} ......... {dosage} mg D {drug['Day']}")
-                if "deruxtecan" in drug["Name"].lower() and drug["DosageMetric"] == "mg/kg" and isinstance(dosage, (int, float)):
-                    show_enhertu_vials(dosage, lang="en")
             else:
                 dose_str = dosage if isinstance(dosage, str) and "mg" in dosage else f"{dosage}mg"
                 st.write(f"{drug['Name']} {dose_str} D {drug['Day']}")

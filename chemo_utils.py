@@ -27,14 +27,10 @@ def eur_sk(x):
     return f"{x:.2f}".replace(".", ",")
 
 
-def show_enhertu_vials(dose_mg, lang="sk"):
+def show_enhertu_vials(dose_mg):
     n, zvysok, doplatok = vials_and_copay(dose_mg)
-    if lang == "en":
-        st.write(f"Enhertu {ENHERTU_VIAL_MG} mg vials: **{n}** (unused {zvysok} mg)")
-        st.write(f"Patient co-payment (hospital pharmacy, from 1 Dec 2026): {n} × {eur_sk(ENHERTU_DOPLATOK_EUR)} € = **{eur_sk(doplatok)} €**")
-    else:
-        st.write(f"Počet ampuliek Enhertu {ENHERTU_VIAL_MG} mg: **{n}** (nespotrebované {zvysok} mg)")
-        st.write(f"Doplatok pacienta (ústavná lekáreň, od 1.12.2026): {n} × {eur_sk(ENHERTU_DOPLATOK_EUR)} € = **{eur_sk(doplatok)} €**")
+    st.write(f"Počet ampuliek Enhertu {ENHERTU_VIAL_MG} mg: **{n}** (nespotrebované {zvysok} mg)")
+    st.write(f"Doplatok pacienta (ústavná lekáreň, od 1.12.2026): {n} × {eur_sk(ENHERTU_DOPLATOK_EUR)} € = **{eur_sk(doplatok)} €**")
 
 
 def load_json(filename):

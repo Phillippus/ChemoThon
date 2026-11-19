@@ -16,7 +16,7 @@ def display_chemotherapy_details(rbodysurf, chemoType, weight):
                               "olaparib.json", "abemaciclib.json", "palbociclib.json", "ribociclib.json", "ribociclib400.json", "capivasertib.json"]:
                 st.write(f"{chemo['Name']} {chemo['Dosage']} mg D {chemo['Day']}")
                 day1_dose = f"{chemo['Name']} {chemo['Dosage']} mg"
-            elif chemoType in ["TDM1.json", "TDx.json", "Sacgov.json", "firsttrastuzumabiv.json", "elsetrastuzumabiv.json"]:
+            elif chemoType in ["TDM1.json", "TDx.json", "TDxHer2pos.json", "Sacgov.json", "firsttrastuzumabiv.json", "elsetrastuzumabiv.json"]:
                 dosage = round(chemo["Dosage"] * weight, 2)
                 st.write(f"{chemo['Name']} {chemo['Dosage']} {chemo['DosageMetric']} ......... {dosage} mg D {chemo['Day']}")
                 day1_dose = f"{chemo['Name']} {dosage} mg"
@@ -48,7 +48,7 @@ def display_chemotherapy_details(rbodysurf, chemoType, weight):
             if instruction["Name"]:
                 chemo_entry = next((item for item in chemoJson["Chemo"] if item["Name"] == instruction["Name"]), None)
                 if chemo_entry:
-                    if chemoType in ["TDM1.json", "TDx.json", "Sacgov.json", "firsttrastuzumabiv.json", "elsetrastuzumabiv.json"]:
+                    if chemoType in ["TDM1.json", "TDx.json", "TDxHer2pos.json", "Sacgov.json", "firsttrastuzumabiv.json", "elsetrastuzumabiv.json"]:
                         dosage = round(chemo_entry["Dosage"] * weight, 2)
                         st.write(f"{instruction['Name']} {dosage} mg {instruction['Inst']}")
                     elif chemoType in ["firsttrastupertu.json", "elsetrastupertu.json"]:
@@ -155,7 +155,8 @@ def main():
             "TD-M1 (trastuzumab emtansín)": "TDM1.json",
             "Trastuzumab SC": "trastuzumabsc.json",
             "Trastuzumab IV": "firsttrastuzumabiv.json",
-            "Trastuzumab-deruxtecan (T-DXd, HER2+/HER2-low)": "TDx.json",
+            "Trastuzumab deruxtecan (HER2- low, doplatok)": "TDx.json",
+            "Trastuzumab deruxtecan (HER2+, bez doplatku)": "TDxHer2pos.json",
             "Trastuzumab/Pertuzumab SC (Phesgo)": "firsttrastupertu.json",
             # --- Sacituzumab ---
             "Sacituzumab govitecan (TNBC / HR+)": "Sacgov.json",
