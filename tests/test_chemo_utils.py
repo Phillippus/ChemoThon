@@ -122,3 +122,20 @@ def test_chemo_cbdca_missing_crcl_only_does_not_compute_dose(fake_st):
     chemo_utils.ChemoCBDCA(1.81, "paclitaxel3weekly.json", auc=5)
     assert fake_st.number_input_calls == 1  # len CrCl, AUC bolo už zadané
     assert not any("CBDCA AUC" in str(w) for w in fake_st.written)
+
+
+# ---------------------------------------------------------------------------
+# Enhertu 100 mg: počet ampuliek a doplatok (ústavná lekáreň, od 1.12.2026)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "dose_mg, vials, zvysok, doplatok",
+    [
+        (378.0, 4, 22.0, 49.44),    # 70 kg × 5,4 mg/kg
+        (400.0, 4, 0.0, 49.44),     # presne 4 ampulky
+        (400.01, 5, 99.99, 61.8),
+        (540.0, 6, 60.0, 74.16),    # 100 kg
+    ],
+)
+def test_enhertu_vials_and_copay(dose_mg, vials, zvysok, doplatok):
+    assert chemo_utils.vials_and_copay(dose_mg) == (vials, zvysok, doplatok)

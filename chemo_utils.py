@@ -1,5 +1,11 @@
+import math
 import streamlit as st
 import json
+
+# Enhertu (trastuzumab-deruxtekan) 100 mg, kód 6497D — ústavná lekáreň, kategorizácia od 1.12.2026
+# (cena AZ bez DPH 500,00 €; nákupná/predajná cena 537,17 €; úhrada ZP 524,81 €; doplatok 12,36 €/balenie).
+ENHERTU_VIAL_MG = 100
+ENHERTU_DOPLATOK_EUR = 12.36
 
 
 def bsa(weight, height):
@@ -9,6 +15,26 @@ def bsa(weight, height):
 def calvert_carboplatin_dose(crcl, auc):
     """Calvertov vzorec: celková dávka karboplatiny v mg."""
     return round((crcl + 25) * auc, 2)
+
+
+def vials_and_copay(dose_mg, vial_mg=ENHERTU_VIAL_MG, copay_per_vial=ENHERTU_DOPLATOK_EUR):
+    """Počet ampuliek (zaokrúhlené nahor), nespotrebovaný zvyšok v mg a doplatok pacienta v €."""
+    n = math.ceil(round(dose_mg / vial_mg, 6))
+    return n, round(n * vial_mg - dose_mg, 2), round(n * copay_per_vial, 2)
+
+
+def eur_sk(x):
+    return f"{x:.2f}".replace(".", ",")
+
+
+def show_enhertu_vials(dose_mg, lang="sk"):
+    n, zvysok, doplatok = vials_and_copay(dose_mg)
+    if lang == "en":
+        st.write(f"Enhertu {ENHERTU_VIAL_MG} mg vials: **{n}** (unused {zvysok} mg)")
+        st.write(f"Patient co-payment (hospital pharmacy, from 1 Dec 2026): {n} × {eur_sk(ENHERTU_DOPLATOK_EUR)} € = **{eur_sk(doplatok)} €**")
+    else:
+        st.write(f"Počet ampuliek Enhertu {ENHERTU_VIAL_MG} mg: **{n}** (nespotrebované {zvysok} mg)")
+        st.write(f"Doplatok pacienta (ústavná lekáreň, od 1.12.2026): {n} × {eur_sk(ENHERTU_DOPLATOK_EUR)} € = **{eur_sk(doplatok)} €**")
 
 
 def load_json(filename):

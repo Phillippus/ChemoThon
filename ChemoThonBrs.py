@@ -2,7 +2,7 @@ import streamlit as st
 import json
 import chemo_utils as _cu, importlib as _il
 _il.reload(_cu)  # deploy-safe: vynúti čerstvý chemo_utils (Streamlit cachuje moduly)
-from chemo_utils import bsa as calculate_bsa, load_json, show_evidence
+from chemo_utils import bsa as calculate_bsa, load_json, show_evidence, show_enhertu_vials
 
 def display_chemotherapy_details(rbodysurf, chemoType, weight):
     """Displays detailed information about the chemotherapy regimen using body surface area or weight."""
@@ -20,6 +20,8 @@ def display_chemotherapy_details(rbodysurf, chemoType, weight):
                 dosage = round(chemo["Dosage"] * weight, 2)
                 st.write(f"{chemo['Name']} {chemo['Dosage']} {chemo['DosageMetric']} ......... {dosage} mg D {chemo['Day']}")
                 day1_dose = f"{chemo['Name']} {dosage} mg"
+                if chemoType == "TDx.json":
+                    show_enhertu_vials(dosage)
             elif chemoType in ["firsttrastupertu.json", "elsetrastupertu.json"]:
                 dosage = chemo["Dosage"]
                 st.write(f"{chemo['Name']} {dosage} mg D {chemo['Day']}")
