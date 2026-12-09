@@ -7,6 +7,32 @@ def load_immunotherapy_data(file_path):
         data = json.load(file)
     return data['imunoterapie']
 
+# Prehľadný predpis pre kombinované režimy (poradie podania, dávky, schéma)
+def _fmt(x):
+    return f"{x:g}"
+
+def generate_combo_prescription(drug, weight, prescription=""):
+    lines = ["**Order of administration (same day):**" if len(drug['components']) > 1 else "**Administration:**"]
+    for i, c in enumerate(drug['components'], 1):
+        if 'mg_per_kg' in c:
+            if weight:
+                dose = f"{_fmt(c['mg_per_kg'])} mg/kg → {_fmt(round(c['mg_per_kg'] * weight, 1))} mg"
+            else:
+                dose = f"{_fmt(c['mg_per_kg'])} mg/kg (enter weight)"
+        elif 'mg' in c:
+            dose = f"{_fmt(c['mg'])} mg"
+        else:
+            dose = ""
+        row = f"{i}. {c['drug']} {dose} in {c['solution']} i.v. / {c['time']}".replace("  ", " ")
+        if c.get('note'):
+            row += f" – {c['note']}"
+        lines.append(row)
+    if drug.get('schedule'):
+        lines += ["", "**Schedule:**"] + [f"- {s}" for s in drug['schedule']]
+    prescription += "\n".join(lines)
+    prescription += "\n\n" + " " * 5 + f"NC Day {drug['nc']}"
+    return prescription
+
 # Function to generate prescription
 def generate_prescription(selected_drug, weight=None):
     import re
@@ -14,6 +40,9 @@ def generate_prescription(selected_drug, weight=None):
 
     if 'premedication' in selected_drug:
         prescription += f"Premedication: {selected_drug['premedication']}\n\n"
+
+    if 'components' in selected_drug:
+        return generate_combo_prescription(selected_drug, weight, prescription)
 
     name = selected_drug['name']
     dosage_raw = selected_drug['dosage']

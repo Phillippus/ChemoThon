@@ -27,7 +27,7 @@ def platinum_5fu_detailed(rbodysurf):
 
         st.write(f"{item_no}. Manitol 10% 250ml iv")
         item_no += 1
-        st.write(f"{item_no}. 5-fluoruracil {fu_dose} mg na 24 hodín/kivi")
+        st.write(f"{item_no}. 5-fluorouracil {round(fu_dose * 4, 2)} mg continuous infusion over 96 hours (D1–D4, {fu_dose} mg/24 h)")
     elif whichPt == "Carboplatin":
         CrCl = st.number_input("Enter creatinine clearance (ml/min):", min_value=1, max_value=250, value=None)
         AUC = st.number_input("Enter AUC (2–6):", min_value=2, max_value=6, value=None)
@@ -37,7 +37,7 @@ def platinum_5fu_detailed(rbodysurf):
             st.write(f"Carboplatin AUC {AUC} .......... {cbdca_dose} mg D1")
             st.write(f"5-Fluorouracil 1000 mg/m² .......... {fu_dose} mg D1–D4")
             st.write("Next Cycle: 21 days\n\nD1 - Premedication:\nDexamethasone 8mg i.v., Pantoprazole 40mg p.o., Ondansetron 8mg in 250ml NS i.v.")
-            st.write(f"D1 - Chemotherapy:\nCarboplatin {cbdca_dose} mg\n5-FU {fu_dose} mg continuous infusion over 24 hours")
+            st.write(f"D1 - Chemotherapy:\nCarboplatin {cbdca_dose} mg\n5-FU {round(fu_dose * 4, 2)} mg continuous infusion over 96 hours (D1–D4, {fu_dose} mg/24 h)")
 
 def pt_5fu_cisplatin(bsa, weight):
     ddp_dose = round(80 * bsa, 2)
@@ -61,7 +61,7 @@ def pt_5fu_cisplatin(bsa, weight):
         item_no += 1
     st.write(f"{item_no}. Mannitol 10% 250 ml iv")
     item_no += 1
-    st.write(f"{item_no}. 5-fluorouracil {fu_dose} mg continuous infusion over 24 hours")
+    st.write(f"{item_no}. 5-fluorouracil {round(fu_dose * 4, 2)} mg continuous infusion over 96 hours (D1–D4, {fu_dose} mg/24 h)")
 
 def pt_5fu_carboplatin(bsa, weight):
     CrCl = st.number_input("Enter creatinine clearance (ml/min):", min_value=1, max_value=250, value=60, step=1)
@@ -78,7 +78,7 @@ def pt_5fu_carboplatin(bsa, weight):
     st.write("Palonosetron 0.5mg/Netupitant 300mg (Akynzeo) p.o. 1h before chemo, Dexamethasone 12mg i.v., Pantoprazole 40mg p.o.")
     st.write("#### D1 - Chemotherapy Instructions")
     st.write(f"carboplatin {cbdca_dose} mg in 500 ml glucose 5% iv/60 min")
-    st.write(f"fluorouracil {fu_dose} mg continuous infusion over 24 hours")
+    st.write(f"fluorouracil {round(fu_dose * 4, 2)} mg continuous infusion over 96 hours (D1–D4, {fu_dose} mg/24 h)")
 
 def load_chemotherapy_data():
     """Loads all chemotherapy data from the consolidated JSON file."""

@@ -75,48 +75,140 @@
     },
     {
       "name": "Ipilimumab + Nivolumab",
-      "regimen name": "Ipi 3mg/kg + Nivo 1mg/kg q3w × 4, then Nivo 240mg q2w (melanoma, CheckMate-067)",
+      "regimen name": "Ipi 3mg/kg + Nivo 1mg/kg q3w × 4, then Nivo 240mg q2w or 480mg q4w (melanoma, CheckMate-067)",
       "dosage": "3 mg/kg (ipi) + 1 mg/kg (nivo)",
-      "frequency": "21 days (induction 4 cycles), then nivolumab 240 mg q2w",
-      "administration": "ipilimumab in 250 ml NaCl i.v./30 min, then nivolumab in 500 ml NaCl i.v./30 min. Induction: 4 cycles q3w, then nivolumab monotherapy.",
+      "frequency": "21 days (induction 4 cycles), then nivolumab monotherapy",
+      "administration": "Nivolumab first, then ipilimumab (same day). Induction 4 cycles q3w, then nivolumab 240 mg q2w or 480 mg q4w.",
       "premedication": "No premedication required",
-      "source": "Larkin J et al. NEJM 2015;373:23 (CheckMate-067). Melanoma 1st line."
+      "source": "Larkin J et al. NEJM 2015;373:23 (CheckMate-067). Melanoma 1st line.",
+      "components": [
+        {
+          "drug": "Nivolumab",
+          "solution": "500 ml NaCl",
+          "time": "30 min",
+          "mg_per_kg": 1
+        },
+        {
+          "drug": "Ipilimumab",
+          "solution": "250 ml NaCl",
+          "time": "30 min",
+          "mg_per_kg": 3
+        }
+      ],
+      "schedule": [
+        "Induction: 4 cycles every 21 days (both drugs on the same day)",
+        "Maintenance (3 weeks after the last induction dose): nivolumab 240 mg q2w or 480 mg q4w in 250 ml NaCl / 30 min – alone, without ipilimumab"
+      ],
+      "nc": "21"
     },
     {
       "name": "Ipilimumab + Nivolumab",
-      "regimen name": "Ipi 1mg/kg + Nivo 3mg/kg q3w × 4, then Nivo 240mg q2w (NSCLC, CheckMate-227)",
-      "dosage": "1 mg/kg (ipi) + 3 mg/kg (nivo)",
-      "frequency": "21 days (induction 4 cycles), then nivolumab 240 mg q2w",
-      "administration": "nivolumab in 500 ml NaCl i.v./30 min, then ipilimumab in 250 ml NaCl i.v./30 min. Induction: 4 cycles q3w.",
+      "regimen name": "Nivo 3mg/kg q2w + Ipi 1mg/kg q6w (NSCLC, CheckMate-227)",
+      "dosage": "3 mg/kg (nivo q2w) + 1 mg/kg (ipi q6w)",
+      "frequency": "14 days (nivolumab q2w; ipilimumab only every 3rd cycle = q6w)",
+      "administration": "Nivolumab 3 mg/kg q2w + ipilimumab 1 mg/kg q6w; on days with both drugs, nivolumab first, then ipilimumab.",
       "premedication": "No premedication required",
-      "source": "Hellmann MD et al. NEJM 2019;381:2020 (CheckMate-227). NSCLC 1st line."
+      "source": "Hellmann MD et al. NEJM 2019;381:2020 (CheckMate-227). NSCLC 1st line.",
+      "components": [
+        {
+          "drug": "Nivolumab",
+          "solution": "500 ml NaCl",
+          "time": "30 min",
+          "mg_per_kg": 3,
+          "note": "every cycle (q2w)"
+        },
+        {
+          "drug": "Ipilimumab",
+          "solution": "250 ml NaCl",
+          "time": "30 min",
+          "mg_per_kg": 1,
+          "note": "only every 3rd cycle (q6w): D1, D43, D85 ..."
+        }
+      ],
+      "schedule": [
+        "Continue until progression, unacceptable toxicity or max. 24 months"
+      ],
+      "nc": "14"
     },
     {
       "name": "Ipilimumab + Nivolumab",
-      "regimen name": "Ipi 1mg/kg q6w + Nivo 360mg q3w (NSCLC CheckMate-9LA; various indications)",
+      "regimen name": "Ipi 1mg/kg q6w + Nivo 360mg q3w + 2 cycles of chemotherapy (NSCLC CheckMate-9LA)",
       "dosage": "1 mg/kg (ipi q6w) + 360 mg (nivo q3w, flat dose)",
-      "frequency": "ipilimumab q6w, nivolumab q3w",
-      "administration": "nivolumab 360 mg flat i.v./30 min q3w + ipilimumab 1 mg/kg i.v./30 min q6w.",
+      "frequency": "21 days (nivolumab q3w; ipilimumab only every 2nd cycle = q6w)",
+      "administration": "Nivolumab 360 mg q3w + ipilimumab 1 mg/kg q6w + 2 cycles of platinum chemotherapy; nivolumab first, then ipilimumab.",
       "premedication": "No premedication required",
-      "source": "Reck M et al. Lancet 2021;397:1345 (CheckMate-9LA). NSCLC, HCC, and other indications."
+      "source": "Reck M et al. Lancet 2021;397:1345 (CheckMate-9LA). NSCLC, HCC, and other indications.",
+      "components": [
+        {
+          "drug": "Nivolumab",
+          "solution": "250 ml NaCl",
+          "time": "30 min",
+          "mg": 360,
+          "note": "every cycle (q3w)"
+        },
+        {
+          "drug": "Ipilimumab",
+          "solution": "250 ml NaCl",
+          "time": "30 min",
+          "mg_per_kg": 1,
+          "note": "only every 2nd cycle (q6w)"
+        }
+      ],
+      "schedule": [
+        "Platinum doublet chemotherapy per histology: only 2 cycles, then nivolumab + ipilimumab continue",
+        "Continue until progression, unacceptable toxicity or max. 24 months"
+      ],
+      "nc": "21"
     },
     {
       "name": "Ipilimumab + Nivolumab",
-      "regimen name": "Ipi 1mg/kg + Nivo 3mg/kg q3w × 4, then Nivo 480mg q4w (mRCC, CheckMate-214)",
+      "regimen name": "Ipi 1mg/kg + Nivo 3mg/kg q3w × 4, then Nivo 480mg q4w or 240mg q2w (mRCC, CheckMate-214)",
       "dosage": "1 mg/kg (ipi) + 3 mg/kg (nivo)",
-      "frequency": "21 days (induction 4 cycles), then nivolumab 480 mg q4w",
-      "administration": "nivolumab in 500 ml NaCl i.v./30 min, then ipilimumab in 250 ml NaCl i.v./30 min. Maintenance: nivolumab 480 mg q4w.",
+      "frequency": "21 days (induction 4 cycles), then nivolumab monotherapy",
+      "administration": "Nivolumab first, then ipilimumab (same day). Induction 4 cycles q3w, then nivolumab 480 mg q4w or 240 mg q2w.",
       "premedication": "No premedication required",
-      "source": "Motzer RJ et al. NEJM 2018;378:1277 (CheckMate-214). mRCC 1st line."
+      "source": "Motzer RJ et al. NEJM 2018;378:1277 (CheckMate-214). mRCC 1st line.",
+      "components": [
+        {
+          "drug": "Nivolumab",
+          "solution": "500 ml NaCl",
+          "time": "30 min",
+          "mg_per_kg": 3
+        },
+        {
+          "drug": "Ipilimumab",
+          "solution": "250 ml NaCl",
+          "time": "30 min",
+          "mg_per_kg": 1
+        }
+      ],
+      "schedule": [
+        "Induction: 4 cycles every 21 days (both drugs on the same day)",
+        "Maintenance (3 weeks after the last induction dose): nivolumab 480 mg q4w or 240 mg q2w in 250 ml NaCl / 30 min – alone, without ipilimumab"
+      ],
+      "nc": "21"
     },
     {
-      "name": "Ipilimumab + Nivolumab",
-      "regimen name": "Ipi 3mg/kg q3w × 4 monotherapy (melanoma adjuvant, EORTC 18071)",
-      "dosage": "3 mg/kg (ipilimumab monotherapy)",
-      "frequency": "21 days (max 4 doses)",
-      "administration": "ipilimumab in 250 ml NaCl i.v./90 min. Max 4 doses.",
+      "name": "Ipilimumab (Yervoy)",
+      "regimen name": "Ipi 10mg/kg q3w × 4, then q12w (melanoma adjuvant, EORTC 18071)",
+      "dosage": "10 mg/kg (ipilimumab monotherapy)",
+      "frequency": "21 days (4 doses), then every 12 weeks",
+      "administration": "Ipilimumab 10 mg/kg q3w × 4, then every 12 weeks (max. 3 years).",
       "premedication": "No premedication required",
-      "source": "Eggermont AMM et al. NEJM 2016;375:1845 (EORTC 18071). Adjuvant melanoma stage III."
+      "source": "Eggermont AMM et al. NEJM 2016;375:1845 (EORTC 18071): ipilimumab 10 mg/kg. Adjuvant stage III melanoma.",
+      "components": [
+        {
+          "drug": "Ipilimumab",
+          "solution": "250 ml NaCl",
+          "time": "90 min",
+          "mg_per_kg": 10
+        }
+      ],
+      "schedule": [
+        "Induction: 4 doses every 21 days",
+        "Then every 12 weeks, max. 3 years from start (or until relapse/unacceptable toxicity)"
+      ],
+      "nc": "21"
     },
     {
       "name": "Nivolumab (Opdivo)",
@@ -180,7 +272,15 @@
       "dosage": "160/480 mg",
       "frequency": "28 days",
       "administration": "Relatlimab 160 mg + Nivolumab 480 mg co-formulated, i.v. over 30 min",
-      "source": "Tawbi HA et al. NEJM 2022;386:24 (RELATIVITY-047); SmPC Opdualag. Indication: melanoma (unresectable/metastatic, 1st line)"
+      "source": "Tawbi HA et al. NEJM 2022;386:24 (RELATIVITY-047); SmPC Opdualag. Indication: melanoma (unresectable/metastatic, 1st line)",
+      "components": [
+        {
+          "drug": "Opdualag (relatlimab 160 mg + nivolumab 480 mg, co-formulated in 1 bag)",
+          "solution": "250 ml NaCl",
+          "time": "30 min"
+        }
+      ],
+      "nc": "28"
     },
     {
       "name": "Nivolumab SC",
@@ -191,13 +291,33 @@
       "source": "SmPC Opdivo SC 2024. Same indications as i.v. formulations."
     },
     {
-      "name": "Ipilimumab (HIMALAYA – STRIDE)",
-      "regimen name": "Tremelimumab 300mg D1 + Durvalumab 1500mg flat q4w (HCC, HIMALAYA)",
-      "dosage": "Tremelimumab 300 mg single dose + Durvalumab 1500 mg flat",
-      "frequency": "Tremelimumab once (D1), then durvalumab q4w",
-      "administration": "Tremelimumab 300 mg i.v. D1, then durvalumab 1500 mg flat i.v./60 min q4w (STRIDE regimen).",
+      "name": "Tremelimumab (Imjudo) + Durvalumab (Imfinzi)",
+      "regimen name": "Tremelimumab 300mg D1 + Durvalumab 1500mg flat q4w (HCC, HIMALAYA – STRIDE)",
+      "dosage": "Tremelimumab 300 mg (single dose) + durvalumab 1500 mg flat",
+      "frequency": "28 days (tremelimumab D1C1 only)",
+      "administration": "D1C1: tremelimumab 300 mg and durvalumab 1500 mg; then durvalumab 1500 mg q4w.",
       "premedication": "No premedication required",
-      "source": "Abou-Alfa GK et al. NEJM Evid 2022;1 (HIMALAYA). HCC 1st line."
+      "source": "Abou-Alfa GK et al. NEJM Evid 2022 (HIMALAYA); SmPC Imjudo. Unresectable HCC, 1st line (STRIDE).",
+      "components": [
+        {
+          "drug": "Tremelimumab",
+          "solution": "250 ml NaCl",
+          "time": "60 min",
+          "mg": 300,
+          "note": "D1 of cycle 1 only"
+        },
+        {
+          "drug": "Durvalumab",
+          "solution": "250 ml NaCl",
+          "time": "60 min",
+          "mg": 1500,
+          "note": "D1, then every 4 weeks"
+        }
+      ],
+      "schedule": [
+        "Durvalumab 1500 mg q4w continues until progression or unacceptable toxicity"
+      ],
+      "nc": "28"
     }
   ],
   "_revision": "2026-06-ChemoThon-batch-ENG"

@@ -7,7 +7,6 @@ from chemo_utils import bsa, Chemo
 # Function for platinum + 5FU chemotherapy
 def platinum5FU(rbodysurf):
     """Táto chemoterapia slúži na rozpis chemoterapie s platinou a 5FU"""
-    
     a = 80 * rbodysurf
     b = a // 50
     c = a % 50
@@ -17,12 +16,8 @@ def platinum5FU(rbodysurf):
     
     if whichPt == "Cisplatina":
         st.write(f"DDP 80mg/m2................ {80 * rbodysurf} mg  D1")
-        st.write(f"5-fluoruracil 1000mg/m2......... {1000 * rbodysurf} mg D1-D4")
-        st.write("""
-                                             NC 21. deň
-
-                                             D1
-        """)
+        st.write(f"5-fluoruracil 1000mg/m2/deň......... {1000 * rbodysurf} mg/deň  D1-D4 (spolu {4000 * rbodysurf} mg)")
+        st.write("NC 21. deň, D1")
         st.write("1. Palonosetron 0.5mg/Netupitant 300mg (Akynzeo) p.o. 1h pred chemo, Dexametazón 12mg i.v., Pantoprazol 40mg p.o.")
         next_n = 2
         for _ in range(rng):
@@ -33,7 +28,7 @@ def platinum5FU(rbodysurf):
             next_n += 1
         st.write(f"{next_n}. Manitol 10% 250ml iv")
         next_n += 1
-        st.write(f"{next_n}. 5-fluoruracil {rbodysurf * 1000} mg na 24 hodín/kivi")
+        st.write(f"{next_n}. 5-fluoruracil {rbodysurf * 4000} mg na 96 hodín/kivi (D1-D4, {rbodysurf * 1000} mg/24 h)")
         
     elif whichPt == "Karboplatina":
         CrCl = st.number_input("Zadajte hodnotu clearance v ml/min", min_value=1, max_value=250, value=None, step=1)
@@ -41,15 +36,11 @@ def platinum5FU(rbodysurf):
         
         if CrCl is not None and AUC is not None:
             st.write(f"CBDCA AUC {AUC}............ {(CrCl + 25) * AUC} mg  D1")
-            st.write(f"5-fluoruracil 1000mg/m2.............. {rbodysurf * 1000} mg  D1-D4")     
-            st.write("""
-                                                 NC 21. deň
-                                                              
-                                                 D1
-            """)
+            st.write(f"5-fluoruracil 1000mg/m2/deň.............. {rbodysurf * 1000} mg/deň  D1-D4 (spolu {rbodysurf * 4000} mg)")
+            st.write("NC 21. deň, D1")
             st.write("Palonosetron 0.5mg/Netupitant 300mg (Akynzeo) p.o. 1h pred chemo, Dexametazón 12mg i.v., Pantoprazol 40mg p.o.")
             st.write(f"CBDCA {(CrCl + 25) * AUC} mg v 500ml FR iv")
-            st.write(f"5-fluoruracil {rbodysurf * 1000} mg na 24 hodín/kivi")
+            st.write(f"5-fluoruracil {rbodysurf * 4000} mg na 96 hodín/kivi (D1-D4, {rbodysurf * 1000} mg/24 h)")
 
 # Function for biweekly cetuximab 500mg/m²
 def cetuximabBiweekly(rbodysurf):
@@ -70,7 +61,7 @@ def cetuximabBiweekly(rbodysurf):
     st.write("D1 - chemoterapia:")
     for x in range(len(chemoJson["Chemo"])):
         dose = round(chemoJson["Chemo"][x]["Dosage"] * rbodysurf, 2)
-        st.write(f"{chemoJson['Day1']['Instructions'][x]['Name']} {dose} mg {chemoJson['Day1']['Instructions'][x]['Inst']}")# Function for basic chemotherapy
+        st.write(f"{chemoJson['Day1']['Instructions'][x]['Name']} {dose} mg {chemoJson['Day1']['Instructions'][x]['Inst']}")
 
 # Function for head and neck cancer chemotherapy
 def headandneck(rbodysurf): 
@@ -108,7 +99,7 @@ def headandneck(rbodysurf):
 
 # Main input function for weight and height
 def main():
-    st.title("ChemoThon Head and NeckSK v2.2")
+    st.title("ChemoThon Head and Neck SK v2.3")
     st.write("""
     Program rozpisuje najbežnejšie chemoterapie podľa povrchu alebo hmotnosti.
     Dávky je nutné upraviť podľa aktuálne dostupných balení liečiv.

@@ -7,6 +7,32 @@ def load_immunotherapy_data(file_path):
         data = json.load(file)
     return data['imunoterapie']
 
+# Prehľadný predpis pre kombinované režimy (poradie podania, dávky, schéma)
+def _fmt(x):
+    return f"{x:g}"
+
+def generate_combo_prescription(drug, weight, prescription=""):
+    lines = ["**Poradie podania (v ten istý deň):**" if len(drug['components']) > 1 else "**Podanie:**"]
+    for i, c in enumerate(drug['components'], 1):
+        if 'mg_per_kg' in c:
+            if weight:
+                dose = f"{_fmt(c['mg_per_kg'])} mg/kg → {_fmt(round(c['mg_per_kg'] * weight, 1))} mg"
+            else:
+                dose = f"{_fmt(c['mg_per_kg'])} mg/kg (zadajte hmotnosť)"
+        elif 'mg' in c:
+            dose = f"{_fmt(c['mg'])} mg"
+        else:
+            dose = ""
+        row = f"{i}. {c['drug']} {dose} v {c['solution']} i.v. / {c['time']}".replace("  ", " ")
+        if c.get('note'):
+            row += f" – {c['note']}"
+        lines.append(row)
+    if drug.get('schedule'):
+        lines += ["", "**Schéma:**"] + [f"- {s}" for s in drug['schedule']]
+    prescription += "\n".join(lines)
+    prescription += "\n\n" + " " * 5 + f"NC Deň {drug['nc']}"
+    return prescription
+
 # Funkcia na generovanie predpisu
 def generate_prescription(selected_drug, weight=None):
     import re
@@ -14,6 +40,9 @@ def generate_prescription(selected_drug, weight=None):
 
     if 'premedication' in selected_drug:
         prescription += f"Premedikácia: {selected_drug['premedication']}\n\n"
+
+    if 'components' in selected_drug:
+        return generate_combo_prescription(selected_drug, weight, prescription)
 
     name = selected_drug['name']
     dosage_raw = selected_drug['dosage']
@@ -58,7 +87,7 @@ def generate_prescription(selected_drug, weight=None):
     return prescription
 
 # Názov aplikácie
-st.title("""ImmunoThon v. 2.1
+st.title("""ImmunoThon v. 2.2
          
 Vitajte v programe ImmunoThon!         
 Program rozpisuje najbežnejšie imunoterapie ako flat-dose alebo podľa hmotnosti.

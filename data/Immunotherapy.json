@@ -75,48 +75,140 @@
     },
     {
       "name": "Ipilimumab + Nivolumab",
-      "regimen name": "Ipi 3mg/kg + Nivo 1mg/kg q3w × 4, potom Nivo 240mg q2w (melanóm, CheckMate-067)",
+      "regimen name": "Ipi 3mg/kg + Nivo 1mg/kg q3w × 4, potom Nivo 240mg q2w alebo 480mg q4w (melanóm, CheckMate-067)",
       "dosage": "3 mg/kg (ipi) + 1 mg/kg (nivo)",
-      "frequency": "21 dní (indukcia 4 cykly), potom nivolumab 240 mg q2w",
-      "administration": "ipilimumab v 250ml FR i.v./30 min, potom nivolumab v 500ml FR i.v./30 min. Indukcia: 4 cykly q3w, potom nivolumab monoterapia.",
+      "frequency": "21 dní (indukcia 4 cykly), potom nivolumab monoterapia",
+      "administration": "Nivolumab najskôr, potom ipilimumab (ten istý deň). Indukcia 4 cykly q3w, potom nivolumab 240 mg q2w alebo 480 mg q4w.",
       "premedication": "Bez premedikácie",
-      "source": "Larkin J et al. NEJM 2015;373:23 (CheckMate-067). Melanóm 1. línia."
+      "source": "Larkin J et al. NEJM 2015;373:23 (CheckMate-067). Melanóm 1. línia.",
+      "components": [
+        {
+          "drug": "Nivolumab",
+          "solution": "500 ml FR",
+          "time": "30 min",
+          "mg_per_kg": 1
+        },
+        {
+          "drug": "Ipilimumab",
+          "solution": "250 ml FR",
+          "time": "30 min",
+          "mg_per_kg": 3
+        }
+      ],
+      "schedule": [
+        "Indukcia: 4 cykly po 21 dní (obe látky v ten istý deň)",
+        "Udržiavanie (3 týždne po poslednej indukčnej dávke): nivolumab 240 mg q2w alebo 480 mg q4w v 250 ml FR / 30 min – samostatne, bez ipilimumabu"
+      ],
+      "nc": "21"
     },
     {
       "name": "Ipilimumab + Nivolumab",
-      "regimen name": "Ipi 1mg/kg + Nivo 3mg/kg q3w × 4, potom Nivo 240mg q2w (NSCLC, CheckMate-227)",
-      "dosage": "1 mg/kg (ipi) + 3 mg/kg (nivo)",
-      "frequency": "21 dní (indukcia 4 cykly), potom nivolumab 240 mg q2w",
-      "administration": "nivolumab v 500ml FR i.v./30 min, potom ipilimumab v 250ml FR i.v./30 min. Indukcia: 4 cykly q3w.",
+      "regimen name": "Nivo 3mg/kg q2w + Ipi 1mg/kg q6w (NSCLC, CheckMate-227)",
+      "dosage": "3 mg/kg (nivo q2w) + 1 mg/kg (ipi q6w)",
+      "frequency": "14 dní (nivolumab q2w; ipilimumab len každý 3. cyklus = q6w)",
+      "administration": "Nivolumab 3 mg/kg q2w + ipilimumab 1 mg/kg q6w; v dňoch s oboma liekmi najskôr nivolumab, potom ipilimumab.",
       "premedication": "Bez premedikácie",
-      "source": "Hellmann MD et al. NEJM 2019;381:2020 (CheckMate-227). NSCLC 1. línia."
+      "source": "Hellmann MD et al. NEJM 2019;381:2020 (CheckMate-227). NSCLC 1. línia.",
+      "components": [
+        {
+          "drug": "Nivolumab",
+          "solution": "500 ml FR",
+          "time": "30 min",
+          "mg_per_kg": 3,
+          "note": "každý cyklus (q2w)"
+        },
+        {
+          "drug": "Ipilimumab",
+          "solution": "250 ml FR",
+          "time": "30 min",
+          "mg_per_kg": 1,
+          "note": "len každý 3. cyklus (q6w): D1, D43, D85 ..."
+        }
+      ],
+      "schedule": [
+        "Pokračovať do progresie, neúnosnej toxicity alebo max. 24 mesiacov"
+      ],
+      "nc": "14"
     },
     {
       "name": "Ipilimumab + Nivolumab",
-      "regimen name": "Ipi 1mg/kg q6w + Nivo 360mg q3w (NSCLC, CheckMate-9LA; rôzne indikácie)",
+      "regimen name": "Ipi 1mg/kg q6w + Nivo 360mg q3w + 2 cykly chemoterapie (NSCLC, CheckMate-9LA)",
       "dosage": "1 mg/kg (ipi q6w) + 360 mg (nivo q3w, flat)",
-      "frequency": "ipilimumab q6w, nivolumab q3w",
-      "administration": "nivolumab 360 mg flat i.v./30 min q3w + ipilimumab 1 mg/kg i.v./30 min q6w.",
+      "frequency": "21 dní (nivolumab q3w; ipilimumab len každý 2. cyklus = q6w)",
+      "administration": "Nivolumab 360 mg q3w + ipilimumab 1 mg/kg q6w + 2 cykly chemoterapie s platinou; najskôr nivolumab, potom ipilimumab.",
       "premedication": "Bez premedikácie",
-      "source": "Reck M et al. Lancet 2021;397:1345 (CheckMate-9LA). NSCLC, HCC, iné."
+      "source": "Reck M et al. Lancet 2021;397:1345 (CheckMate-9LA). NSCLC, HCC, iné.",
+      "components": [
+        {
+          "drug": "Nivolumab",
+          "solution": "250 ml FR",
+          "time": "30 min",
+          "mg": 360,
+          "note": "každý cyklus (q3w)"
+        },
+        {
+          "drug": "Ipilimumab",
+          "solution": "250 ml FR",
+          "time": "30 min",
+          "mg_per_kg": 1,
+          "note": "len každý 2. cyklus (q6w)"
+        }
+      ],
+      "schedule": [
+        "Chemoterapia s platinou (dublet) podľa histológie: len 2 cykly, potom pokračuje nivolumab + ipilimumab",
+        "Pokračovať do progresie, neúnosnej toxicity alebo max. 24 mesiacov"
+      ],
+      "nc": "21"
     },
     {
       "name": "Ipilimumab + Nivolumab",
-      "regimen name": "Ipi 1mg/kg + Nivo 3mg/kg q3w (mRCC, CheckMate-214)",
+      "regimen name": "Ipi 1mg/kg + Nivo 3mg/kg q3w × 4, potom Nivo 480mg q4w alebo 240mg q2w (mRCC, CheckMate-214)",
       "dosage": "1 mg/kg (ipi) + 3 mg/kg (nivo)",
-      "frequency": "21 dní (indukcia 4 cykly), potom nivolumab 480 mg q4w",
-      "administration": "nivolumab v 500ml FR i.v./30 min, potom ipilimumab v 250ml FR i.v./30 min. Udržiavanie: nivolumab 480 mg q4w.",
+      "frequency": "21 dní (indukcia 4 cykly), potom nivolumab monoterapia",
+      "administration": "Nivolumab najskôr, potom ipilimumab (ten istý deň). Indukcia 4 cykly q3w, potom nivolumab 480 mg q4w alebo 240 mg q2w.",
       "premedication": "Bez premedikácie",
-      "source": "Motzer RJ et al. NEJM 2018;378:1277 (CheckMate-214). mRCC 1. línia."
+      "source": "Motzer RJ et al. NEJM 2018;378:1277 (CheckMate-214). mRCC 1. línia.",
+      "components": [
+        {
+          "drug": "Nivolumab",
+          "solution": "500 ml FR",
+          "time": "30 min",
+          "mg_per_kg": 3
+        },
+        {
+          "drug": "Ipilimumab",
+          "solution": "250 ml FR",
+          "time": "30 min",
+          "mg_per_kg": 1
+        }
+      ],
+      "schedule": [
+        "Indukcia: 4 cykly po 21 dní (obe látky v ten istý deň)",
+        "Udržiavanie (3 týždne po poslednej indukčnej dávke): nivolumab 480 mg q4w alebo 240 mg q2w v 250 ml FR / 30 min – samostatne, bez ipilimumabu"
+      ],
+      "nc": "21"
     },
     {
-      "name": "Ipilimumab + Nivolumab",
-      "regimen name": "Ipi 3mg/kg q3w × 4 monoterapia (melanóm, adjuvant)",
-      "dosage": "3 mg/kg",
-      "frequency": "21 dní (max 4 dávky)",
-      "administration": "ipilimumab v 250ml FR i.v./90 min. Max 4 dávky.",
+      "name": "Ipilimumab (Yervoy)",
+      "regimen name": "Ipi 10mg/kg q3w × 4, potom q12w (melanóm adjuvant, EORTC 18071)",
+      "dosage": "10 mg/kg (ipilimumab monoterapia)",
+      "frequency": "21 dní (4 dávky), potom každých 12 týždňov",
+      "administration": "Ipilimumab 10 mg/kg q3w × 4, potom každých 12 týždňov (max. 3 roky).",
       "premedication": "Bez premedikácie",
-      "source": "Eggermont AMM et al. NEJM 2016;375:1845 (EORTC 18071). Adjuvant melanóm štádium III."
+      "source": "Eggermont AMM et al. NEJM 2016;375:1845 (EORTC 18071): ipilimumab 10 mg/kg. Adjuvantná liečba melanómu št. III.",
+      "components": [
+        {
+          "drug": "Ipilimumab",
+          "solution": "250 ml FR",
+          "time": "90 min",
+          "mg_per_kg": 10
+        }
+      ],
+      "schedule": [
+        "Indukcia: 4 dávky po 21 dní",
+        "Potom každých 12 týždňov, max. 3 roky od začiatku liečby (alebo do relapsu/neúnosnej toxicity)"
+      ],
+      "nc": "21"
     },
     {
       "name": "Nivolumab (Opdivo)",
@@ -180,7 +272,15 @@
       "dosage": "160/480 mg",
       "frequency": "28 dní",
       "administration": "Relatlimab 160 mg + Nivolumab 480 mg v 1 vaku i.v. počas 30 min",
-      "source": "Tawbi HA et al. NEJM 2022;386:24 (RELATIVITY-047); SmPC Opdualag. Indikácia: melanóm (nerezekovateľný/metastatický, 1. línia)"
+      "source": "Tawbi HA et al. NEJM 2022;386:24 (RELATIVITY-047); SmPC Opdualag. Indikácia: melanóm (nerezekovateľný/metastatický, 1. línia)",
+      "components": [
+        {
+          "drug": "Opdualag (relatlimab 160 mg + nivolumab 480 mg, fixná kombinácia v 1 vaku)",
+          "solution": "250 ml FR",
+          "time": "30 min"
+        }
+      ],
+      "nc": "28"
     },
     {
       "name": "Nivolumab SC (subkutánne)",
@@ -191,13 +291,33 @@
       "source": "SmPC Opdivo SC 2024. Ekvivalent i.v. formám. Indikácia: rovnaké ako i.v. nivolumab."
     },
     {
-      "name": "Ipilimumab (HIMALAYA – STRIDE)",
-      "regimen name": "Ipilimumab 300 mg (jednorazovo, STRIDE D1C1)",
-      "dosage": "300 mg",
-      "frequency": "jednorazovo (D1 Cyklus 1)",
-      "administration": "v 250 ml FR i.v. počas 60 min (jednorazová dávka spolu s durvalumabom)",
+      "name": "Tremelimumab (Imjudo) + Durvalumab (Imfinzi)",
+      "regimen name": "Tremelimumab 300mg D1 + Durvalumab 1500mg flat q4w (HCC, HIMALAYA – STRIDE)",
+      "dosage": "Tremelimumab 300 mg (jednorazovo) + durvalumab 1500 mg flat",
+      "frequency": "28 dní (tremelimumab len D1C1)",
+      "administration": "D1C1: tremelimumab 300 mg a durvalumab 1500 mg; ďalej durvalumab 1500 mg q4w.",
       "premedication": "Bez premedikácie",
-      "source": "Abou-Alfa GK et al. NEJM Evid 2022 (HIMALAYA); SmPC Imjudo. Indikácia: nerezekovateľný HCC, 1. línia (STRIDE = tremelimumab + durvalumab)."
+      "source": "Abou-Alfa GK et al. NEJM Evid 2022 (HIMALAYA); SmPC Imjudo. Nerezekovateľný HCC, 1. línia (STRIDE).",
+      "components": [
+        {
+          "drug": "Tremelimumab",
+          "solution": "250 ml FR",
+          "time": "60 min",
+          "mg": 300,
+          "note": "len D1 prvého cyklu"
+        },
+        {
+          "drug": "Durvalumab",
+          "solution": "250 ml FR",
+          "time": "60 min",
+          "mg": 1500,
+          "note": "D1 a potom každé 4 týždne"
+        }
+      ],
+      "schedule": [
+        "Durvalumab 1500 mg q4w pokračuje do progresie alebo neúnosnej toxicity"
+      ],
+      "nc": "28"
     }
   ],
   "_revision": "2026-06 | ipi/nivo unifikované podľa indikácií; pridaný Atezolizumab SC"
