@@ -15,7 +15,7 @@
         "Instructions": [
             {
                 "Name": "peg-doxorubicin",
-                "Inst": "v 250ml 5%GLC iv (nad 90mg v 500ml 5%GLC iv)"
+                "Inst": "v 250ml 5%GLC iv/60 min (nad 90mg v 500ml 5%GLC iv)"
             }
         ]
     }

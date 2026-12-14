@@ -141,7 +141,7 @@
                     },
                     {
                         "Name": "leucovorin",
-                        "Instruction": "dilute in 250/ 500ml NS iv"
+                        "Instruction": "dilute in 250/ 500ml NS and infuse iv over 2 hours."
                     },
                     {
                         "Name": "5-fluorouracil (bolus)",
@@ -195,7 +195,7 @@
                     },
                     {
                         "Name": "leucovorin",
-                        "Instruction": "dilute in 250/ 500ml NS iv"
+                        "Instruction": "dilute in 250/ 500ml NS and infuse iv over 2 hours."
                     },
                     {
                         "Name": "5-fluorouracil (bolus)",
@@ -257,11 +257,11 @@
                 "Instructions": [
                     {
                         "Name": "gemcitabine",
-                        "Instruction": "in 500ml NS iv."
+                        "Instruction": "in 500ml NS and infuse iv over 30 minutes."
                     },
                     {
                         "Name": "nab-paclitaxel",
-                        "Instruction": "in 500ml NS iv."
+                        "Instruction": "in 500ml NS and infuse iv over 30 minutes."
                     }
                 ]
             },
@@ -496,7 +496,7 @@
                 "Instructions": [
                     {
                         "Name": "Mitomycin",
-                        "Instruction": "administer in 250ml NS iv."
+                        "Instruction": "administer in 250ml NS iv over 30 minutes."
                     },
                     {
                         "Name": "Capecitabine",
@@ -548,7 +548,7 @@
                     },
                     {
                         "Name": "leucovorin",
-                        "Instruction": "administer in 250/ 500ml NS iv"
+                        "Instruction": "administer in 250/ 500ml NS iv over 30 minutes."
                     },
                     {
                         "Name": "5-fluorouracil (infusion)",

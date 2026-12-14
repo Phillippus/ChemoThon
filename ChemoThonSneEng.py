@@ -137,15 +137,15 @@ def ChemoIfo(bsa, dose_per_m2, with_epirubicin):
     st.write("Ondansetron 8 mg iv, Dexamethasone 8 mg iv, Pantoprazole 40 mg p.o.")
     st.write("#### D1 - Chemotherapy")
     if with_epirubicin:
-        st.write(f"Epirubicin {round(60 * bsa, 2)} mg in 500 ml NS iv")
+        st.write(f"Epirubicin {round(60 * bsa, 2)} mg in 500 ml NS iv over 30 min")
     st.write(f"MESNA {mesna_init} mg in 100 ml NS iv (loading, before ifosfamide)")
     ifo_remnant = ifo % 2000
     mesnacont = round((mesna - 1200) / max(ifo_cycles, 1), 2)
     for _ in range(ifo_cycles):
-        st.write(f"Ifosfamide 2000 mg in 500 ml NS iv")
+        st.write(f"Ifosfamide 2000 mg in 500 ml NS iv over 3-4 hours")
         st.write(f"MESNA {mesnacont} mg in 100 ml NS iv every 4 h")
     if ifo_remnant > 200:
-        st.write(f"Ifosfamide {ifo_remnant} mg in 500 ml NS iv")
+        st.write(f"Ifosfamide {ifo_remnant} mg in 500 ml NS iv over 3-4 hours")
         st.write("MESNA 800 mg in 100 ml NS iv every 4 h")
 
 def sarcnet(bsa):

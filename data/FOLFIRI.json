@@ -27,11 +27,11 @@
         "Instructions": [
             {
                 "Name": "irinotecan",
-                "Inst": "v 500ml FR iv"
+                "Inst": "v 500ml FR iv/90 min"
             },
             {
                 "Name": "leukovorin",
-                "Inst": "v 500ml FR iv"
+                "Inst": "v 500ml FR iv/120 min"
             },
             {
                 "Name": "5-fluoruracil",

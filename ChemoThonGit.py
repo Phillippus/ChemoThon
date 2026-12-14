@@ -49,7 +49,7 @@ def platinum5FU(rbodysurf):
                                                  D1
             """)
             st.write("Palonosetron 0.5mg/Netupitant 300mg (Akynzeo) p.o. 1h pred chemo, Dexametazón 12mg i.v., Pantoprazol 40mg p.o.")
-            st.write(f"CBDCA {(CrCl + 25) * AUC} mg v 500ml FR iv") 
+            st.write(f"CBDCA {(CrCl + 25) * AUC} mg v 500ml FR iv/60 min") 
             st.write(f"5-fluoruracil {rbodysurf * 1000} mg na 24 hodín/kivi")
         else:
             st.error("Prosím, zadajte platnú hodnotu clearance (CrCl) a AUC pred pokračovaním.")

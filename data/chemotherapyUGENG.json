@@ -333,7 +333,7 @@
                     {
                         "Name": "gemcitabine",
                         "Inst": "v 500ml FR iv",
-                        "Instruction": "in 500 ml normal saline iv"
+                        "Instruction": "in 500 ml normal saline iv over 30 min"
                     }
                 ]
             }
@@ -362,12 +362,12 @@
                 "Instructions": [
                     {
                         "Name": "carboplatin (CBDCA)",
-                        "Instruction": "in 500 ml normal saline iv"
+                        "Instruction": "in 500 ml normal saline iv over 60 min"
                     },
                     {
                         "Name": "gemcitabine",
                         "Inst": "v 500ml FR iv",
-                        "Instruction": "in 500 ml normal saline iv"
+                        "Instruction": "in 500 ml normal saline iv over 30 min"
                     }
                 ]
             }

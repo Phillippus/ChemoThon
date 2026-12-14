@@ -194,7 +194,7 @@ def RDHAP(bsa):
     st.write("#### D1 - Premedication")
     st.write("Hydrocortisone 100 mg iv, Chlorphenamine 1 amp iv, Pantoprazole 40 mg p.o., Palonosetron 0.5mg/Netupitant 300mg (Akynzeo) p.o. 1h before chemo, Dexamethasone 12 mg i.v.")
     st.write("#### D1 - Chemotherapy")
-    st.write(f"1. Rituximab {ritux} mg in 500 ml NS iv (1st infusion: start 50 ml/h, step up; subsequent cycles: 100 ml/h)")
+    st.write(f"1. Rituximab {ritux} mg in 500 ml NS iv (1st infusion: start 50 ml/h, step up; subsequent cycles: 100 ml/h; duration approx. 4 h for the 1st infusion, approx. 2.5-3 h subsequently)")
     ordo = 1
     for _ in range(cycle):
         ordo += 1

@@ -109,7 +109,7 @@
                 "Instructions": [
                     {
                         "Name": "peg-doxorubicin",
-                        "Instruction": "dilute in 250ml 5% Dextrose iv (above 90mg in 500ml 5% Dextrose iv)."
+                        "Instruction": "dilute in 250ml 5% Dextrose and infuse iv over 60 minutes (above 90mg in 500ml 5% Dextrose iv)."
                     }
                 ]
             },
@@ -139,7 +139,7 @@
                 "Instructions": [
                     {
                         "Name": "peg-doxorubicin",
-                        "Instruction": "dilute in 250ml 5% Dextrose iv (above 90mg in 500ml 5% Dextrose iv)."
+                        "Instruction": "dilute in 250ml 5% Dextrose and infuse iv over 60 minutes (above 90mg in 500ml 5% Dextrose iv)."
                     },
                     {
                         "Name": "carboplatin",

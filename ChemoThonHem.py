@@ -189,7 +189,7 @@ def DA_EPOCH(rbodysurf, with_rituximab=False, dose_level=1):
     st.write("Premedikácia: Palonosetron 0.5mg/Netupitant 300mg (Akynzeo) p.o. 1h pred chemo, Dexametazón 12mg i.v., Pantoprazol 40mg p.o." +
              (" Pred rituximabom: Hydrocortison 100mg i.v., Dithiaden 1amp i.v., Paracetamol 1g p.o. (1. infúzia: 50ml/h, postupne zvyšovať; ďalšie cykly 100ml/h)." if with_rituximab else ""))
     if with_rituximab:
-        st.write(f"rituximab {ritux} mg v 500ml FR i.v. D1")
+        st.write(f"rituximab {ritux} mg v 500ml FR i.v. D1 (1. infúzia cca 4 h, ďalšie cykly cca 2,5-3 h)")
     st.write("D1-D4 — spoločná 96-hodinová kontinuálna infúzia (jedna pumpa/kivi):")
     st.write(f"  etopozid {etop_tot} mg + doxorubicin {doxo_tot} mg + vinkristín {vinc_tot} mg v 1000ml FR i.v. kontinuálne počas 96 hodín (D1-4)")
     st.write(f"D5: cyklofosfamid {cfa} mg v 500ml FR i.v./30-60 min")

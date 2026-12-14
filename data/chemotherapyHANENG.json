@@ -104,7 +104,7 @@
       "Instructions": [
         {
           "Name": "carboplatin",
-          "Instruction": "dose calculated using Calvert formula: (CrCl + 25) * AUC, diluted in 500ml RR iv"
+          "Instruction": "dose calculated using Calvert formula: (CrCl + 25) * AUC, diluted in 500ml RR and infused iv over 60 minutes"
         },
         {
           "Name": "fluorouracil",

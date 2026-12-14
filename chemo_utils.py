@@ -120,7 +120,7 @@ def ChemoCBDCA(rbodysurf, chemoType, crcl=None, auc=None):
         st.write(f"NC {chemoJson['NC']} . deň")
         st.write("D1")
         st.write(chemoJson["Day1"]["Premed"]["Note"])
-        st.write(f"CBDCA {cbdca_dose} mg v 500ml FR iv")
+        st.write(f"CBDCA {cbdca_dose} mg v 500ml FR iv/60 min")
         for x in range(len(chemoJson["Chemo"])):
             metric = chemoJson['Chemo'][x].get('DosageMetric', 'mg/m2')
             dose = (chemoJson['Chemo'][x]['Dosage'] if 'flat' in metric.lower()

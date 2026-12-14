@@ -20,19 +20,19 @@ def ChemoIfo(rbodysurf, dose, otherCHT):
         st.write("NC 21. deň")
         st.write("D1")
         st.write("Ondasetron 8mg iv, Dexametazon 8mg iv, Pantoprazol 40mg p.o.")
-        st.write(f"Epirubicin {60 * rbodysurf} mg v 500ml FR iv")
+        st.write(f"Epirubicin {60 * rbodysurf} mg v 500ml FR iv/30 min")
         st.write(f"MESNA {mesnainit} mg v 100ml FR /4hodiny")
         if iforemnant > 200:
             mesnacont = (mesna - 2000) // ifocycle
             for cycifo in range(0, ifocycle):
-                st.write("Ifosfamid 2000mg v 500ml FR iv")
+                st.write("Ifosfamid 2000mg v 500ml FR iv/ 3-4 hodiny")
                 st.write(f"MESNA {mesnacont} mg v 100ml FR iv/ 4 hodiny")
-            st.write(f"Ifosfamid {iforemnant} mg 500ml FR iv")
+            st.write(f"Ifosfamid {iforemnant} mg 500ml FR iv/ 3-4 hodiny")
             st.write("MESNA 800mg v 100ml FR iv/ 4 hodiny")   
         else: 
             mesnacont = (mesna - 1200) // ifocycle
             for cycifo in range(0, ifocycle):
-                st.write("Ifosfamid 2000mg v 500ml FR iv")
+                st.write("Ifosfamid 2000mg v 500ml FR iv/ 3-4 hodiny")
                 st.write(f"MESNA {mesnacont} mg v 100ml FR iv/ 4 hodiny")
     
     else:
@@ -45,14 +45,14 @@ def ChemoIfo(rbodysurf, dose, otherCHT):
         if iforemnant > 200:
             mesnacont = (mesna - 2000) // ifocycle
             for cycifo in range(0, ifocycle):
-                st.write("Ifosfamid 2000mg v 500ml FR iv")
+                st.write("Ifosfamid 2000mg v 500ml FR iv/ 3-4 hodiny")
                 st.write(f"MESNA {mesnacont} mg v 100ml FR iv/ 4 hodiny")
-            st.write(f"Ifosfamid {iforemnant} mg 500ml FR iv")
+            st.write(f"Ifosfamid {iforemnant} mg 500ml FR iv/ 3-4 hodiny")
             st.write("MESNA 800mg v 100ml FR iv/ 4 hodiny")   
         else: 
             mesnacont = (mesna - 1200) // ifocycle
             for cycifo in range(0, ifocycle):
-                st.write("Ifosfamid 2000mg v 500ml FR iv")
+                st.write("Ifosfamid 2000mg v 500ml FR iv/ 3-4 hodiny")
                 st.write(f"MESNA {mesnacont} mg v 100ml FR iv/ 4 hodiny")
 
 # Main function for sarcomas, CNS, and neuroendocrine tumors

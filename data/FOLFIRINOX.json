@@ -27,15 +27,15 @@
         "Instructions": [
             {
                 "Name": "oxaliplatin",
-                "Inst": "v 500ml 5%GLC iv"
+                "Inst": "v 500ml 5%GLC iv/120 min"
             },
             {
                 "Name": "irinotecan",
-                "Inst": "v 500ml FR iv"
+                "Inst": "v 500ml FR iv/90 min"
             },
             {
                 "Name": "leukovorin",
-                "Inst": "v 500ml FR iv"
+                "Inst": "v 500ml FR iv/120 min"
             }
         ]
     },

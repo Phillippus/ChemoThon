@@ -27,7 +27,7 @@
         "Instructions": [
             {
                 "Name": "oxaliplatin",
-                "Inst": "v 500ml 5%GLC iv"
+                "Inst": "v 500ml 5%GLC iv/120 min"
             },
             {
                 "Name": "docetaxel",
@@ -35,7 +35,7 @@
             },
             {
                 "Name": "leukovorín",
-                "Inst": "v 500ml FR iv"
+                "Inst": "v 500ml FR iv/120 min"
             }
         ]
     },

@@ -77,7 +77,7 @@ def display_chemotherapy_details(protocol, bsa, weight, auc=None, crcl=None):
                             st.write(f"{name} - {part}")
                         st.write("Mannitol 10% 250 ml iv")
                     elif "gemcitabine" in name.lower():
-                        st.write(f"{name} - {calc_dose} mg in 500 ml NS iv")
+                        st.write(f"{name} - {calc_dose} mg in 500 ml NS iv over 30 min")
                     elif str(calc_dose) in text:
                         st.write(f"{name} - {text}")
                     else:

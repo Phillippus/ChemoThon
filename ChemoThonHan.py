@@ -39,7 +39,7 @@ def platinum5FU(rbodysurf):
             st.write(f"5-fluoruracil 1000mg/m2/deň.............. {rbodysurf * 1000} mg/deň  D1-D4 (spolu {rbodysurf * 4000} mg)")
             st.write("NC 21. deň, D1")
             st.write("Palonosetron 0.5mg/Netupitant 300mg (Akynzeo) p.o. 1h pred chemo, Dexametazón 12mg i.v., Pantoprazol 40mg p.o.")
-            st.write(f"CBDCA {(CrCl + 25) * AUC} mg v 500ml FR iv")
+            st.write(f"CBDCA {(CrCl + 25) * AUC} mg v 500ml FR iv/60 min")
             st.write(f"5-fluoruracil {rbodysurf * 4000} mg na 96 hodín/kivi (D1-D4, {rbodysurf * 1000} mg/24 h)")
 
 # Function for biweekly cetuximab 500mg/m²

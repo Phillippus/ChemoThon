@@ -21,11 +21,11 @@
         "Instructions": [
             {
                 "Name": "adriamycin",
-                "Inst": "v 250ml FR iv"
+                "Inst": "v 250ml FR iv/60 min"
             },
             {
                 "Name": "cyclophosphamide",
-                "Inst": "v 250ml FR iv"
+                "Inst": "v 250ml FR iv/30-60 min"
             }
         ]
     }

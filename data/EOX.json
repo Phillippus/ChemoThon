@@ -27,11 +27,11 @@
         "Instructions": [
             {
                 "Name": "epirubicin",
-                "Inst": "v 500ml FR iv"
+                "Inst": "v 500ml FR iv/30 min"
             },
             {
                 "Name": "oxaliplatin",
-                "Inst": "v 500ml 5% GLC iv"
+                "Inst": "v 500ml 5% GLC iv/120 min"
             },
             {
                 "Name": "capecitabine",

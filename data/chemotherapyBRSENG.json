@@ -23,11 +23,11 @@
                 "Instructions": [
                     {
                         "Name": "epirubicin",
-                        "Instruction": "in 250ml NS iv"
+                        "Instruction": "in 250ml NS iv over 30 min"
                     },
                     {
                         "Name": "cyclophosphamide",
-                        "Instruction": "in 250ml NS iv"
+                        "Instruction": "in 250ml NS iv over 30-60 min"
                     }
                 ]
             },
@@ -57,11 +57,11 @@
                 "Instructions": [
                     {
                         "Name": "doxorubicin",
-                        "Instruction": "in 250ml NS iv"
+                        "Instruction": "in 250ml NS iv over 60 min"
                     },
                     {
                         "Name": "cyclophosphamide",
-                        "Instruction": "in 250ml NS iv"
+                        "Instruction": "in 250ml NS iv over 30-60 min"
                     }
                 ]
             },
@@ -91,11 +91,11 @@
                 "Instructions": [
                     {
                         "Name": "doxorubicin",
-                        "Instruction": "in 250ml NS iv"
+                        "Instruction": "in 250ml NS iv over 60 min"
                     },
                     {
                         "Name": "cyclophosphamide",
-                        "Instruction": "in 250ml NS iv"
+                        "Instruction": "in 250ml NS iv over 30-60 min"
                     }
                 ]
             },
@@ -153,7 +153,7 @@
                     },
                     {
                         "Name": "cyclophosphamide",
-                        "Instruction": "in 250ml NS iv"
+                        "Instruction": "in 250ml NS iv over 30-60 min"
                     }
                 ]
             },
@@ -249,7 +249,7 @@
                 "Instructions": [
                     {
                         "Name": "gemcitabine",
-                        "Instruction": "in 500ml NS iv"
+                        "Instruction": "in 500ml NS iv over 30 min"
                     }
                 ]
             },
@@ -297,7 +297,7 @@
                 "Instructions": [
                     {
                         "Name": "eribulin",
-                        "Instruction": "in 250ml NS iv"
+                        "Instruction": "in 250ml NS iv over 2-5 min"
                     }
                 ]
             },
@@ -321,7 +321,7 @@
                 "Instructions": [
                     {
                         "Name": "pegylated doxorubicin",
-                        "Instruction": "in 500ml 5% GLC iv"
+                        "Instruction": "in 500ml 5% GLC iv over 60 min"
                     }
                 ]
             },
